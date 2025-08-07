@@ -1,0 +1,159 @@
+Layer         Role                           Belongs in
+----------------------------------------------------------
+Raw data      Schema / structure             models/
+Input/output  Client-facing formats          types/, dto/
+Logic         “What should happen?”          services/
+Routing       Express route setup            routes/
+Glue          Talks to services, sends JSON  controllers/
+
+
+
+
+[Auth (if needed)] → [Validation] → [Sanitization] → [Business Logic]
+
+
+1. User Routes
+
+Create User / Login
+
+    validateCreateUser
+
+    handleValidationErrors
+
+    createUser or loginUser
+
+Get User / All Users
+
+    isUserAuthenticated (JWT check)
+
+    toPublicUser mapper (in controller or middleware)
+
+    getUserById, getAllUsers
+
+Delete User
+
+    isUserAuthenticated
+
+    Possibly check user ID match
+
+    deleteUserById
+
+
+    2. Guest Entry Routes
+
+Create Guest Entry
+
+    validateGuestEntry
+
+    handleValidationErrors
+
+    createGuestEntry
+
+    ⚠️ No auth here — you're intentionally keeping this anonymous. Client-generated UUIDs are passed and recorded, no checks.
+
+Get All Entries for a Guestbook
+
+    Possibly validate guestbook ID as UUID
+
+    getAllEntriesForGuestbook
+
+Delete Guest Entry
+
+    isUserAuthenticated
+
+    Maybe: isAdminOrOwner middleware
+
+    deleteGuestEntryById
+
+
+
+Proposed Directory structure
+
+src/
+├── app.ts
+├── routes/
+│   ├── userRoutes.ts
+│   └── guestEntryRoutes.ts
+├── controllers/
+│   ├── userController.ts
+│   └── guestEntryController.ts
+├── validators/
+│   ├── userValidators.ts
+│   └── guestEntryValidators.ts
+├── middlewares/
+│   ├── auth.ts
+│   ├── validationMiddleware.ts
+│   └── sanitize.ts (optional for custom sanitation)
+├── utils/
+│   └── mappers.ts (e.g., toPublicUser)
+├── data/
+│   ├── userData.ts
+│   └── guestbookData.ts
+
+-----------------------------------------------
+-----------------------------------------------
+
+Installed Packages
+
+🧙‍♂️ Type Definitions
+@types/multer – for handling multipart form data (file uploads)
+
+Auth & Security
+
+jsonwebtoken – creates, signs, and verifies JWTs like a digital passport system
+
+@types/jsonwebtoken – type definitions for JWTs (manually installed when you got TS errors)
+
+✅ Validation
+
+express-validator – middleware to validate and sanitize inputs (like making sure your user doesn’t have a 2-character password and a broken soul)
+📦 Utility
+
+dotenv – loads .env config into process.env (yes, where your JWT secret lives)
+
+nanoid – generates safe, URL-friendly unique IDs (for your public guestbook links)
+----------------------------------------------------------------------------------------------
+
+
+    FULL LIST:
+
+     Installed Packages to Remember
+🛠 Core
+
+    express – the minimalist web framework you’re still emotionally recovering from
+
+    typescript – the static type enforcer that gaslit you for 3 days straight
+
+    ts-node – lets you run TypeScript directly without compiling
+
+    nodemon – dev server that restarts automatically on file change
+
+🧙‍♂️ Type Definitions
+
+    @types/express – gives Express the TS types it never had growing up
+
+    @types/node – types for Node.js core modules
+
+    @types/multer – for handling multipart form data (file uploads)
+
+🔐 Auth & Security
+
+    jsonwebtoken – creates, signs, and verifies JWTs like a digital passport system
+
+    @types/jsonwebtoken – type definitions for JWTs (manually installed when you got TS errors)
+
+✅ Validation
+
+    express-validator – middleware to validate and sanitize inputs (like making sure your user doesn’t have a 2-character password and a broken soul)
+
+📦 Utility
+
+    dotenv – loads .env config into process.env (yes, where your JWT secret lives)
+
+    nanoid – generates safe, URL-friendly unique IDs (for your public guestbook links)
+
+🧹 Formatting & Linting
+
+    eslint – your code’s judgy roommate
+
+    prettier – formats your code so you can pretend it was always that clean

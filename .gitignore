@@ -1,0 +1,15 @@
+# Ignore everything
+*
+
+# Except these (whitelist)
+!.gitignore
+!src/
+!src/**
+!.eslintrc.js
+!.prettierrc
+!jest.config.js
+!package-lock.json
+!package.json
+!script.bat
+!tsconfig.json
+!notes.txt
